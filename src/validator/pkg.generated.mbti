@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/validator"
+
+import {
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/ast",
+}
+
+// Values
+pub fn eval_expr(@ast.Expr, @ast.Model) -> @ast.Value
+
+pub fn validate_model(Array[@ast.Expr], @ast.Model) -> ValidationResult
+
+pub fn values_equal(@ast.Value, @ast.Value) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ValidationResult {
+  Valid
+  Invalid(Int32, String)
+}
+
+// Type aliases
+
+// Traits
