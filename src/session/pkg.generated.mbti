@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/session"
+
+import {
+  "snozzz/moonsmt/src/ast",
+  "snozzz/moonsmt/src/smtlib",
+}
+
+// Values
+pub fn run_smt2(String) -> String
+
+// Errors
+
+// Types and methods
+pub struct Session {
+  // private fields
+}
+pub fn Session::exec_command(Self, @smtlib.Command) -> String?
+pub fn Session::last_solve_result(Self) -> @ast.SolveResult?
+pub fn Session::new() -> Self
+pub fn Session::opt_summary(Self) -> Array[String]
+pub fn Session::reset(Self) -> Unit
+pub fn Session::run_script(Self, String) -> String
+
+// Type aliases
+
+// Traits
