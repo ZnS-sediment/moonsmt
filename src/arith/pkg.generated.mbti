@@ -50,6 +50,14 @@ pub fn choose_safe_delta(Array[(DeltaRational, DeltaRational)]) -> Rational
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Bound {
+  val : Rational
+  strict : Bool
+}
+pub fn Bound::inclusive(Rational) -> Self
+pub fn Bound::strict(Rational) -> Self
+
 #derive(@debug.Debug)
 pub struct DeltaRational {
   real : Rational
@@ -72,6 +80,23 @@ pub impl Eq for DeltaRational
 pub impl Neg for DeltaRational
 pub impl Show for DeltaRational
 pub impl Sub for DeltaRational
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  lower : Bound?
+  upper : Bound?
+}
+pub fn Interval::add(Self, Self) -> Self
+pub fn Interval::closed(Rational, Rational) -> Self
+pub fn Interval::contains(Self, Rational) -> Bool
+pub fn Interval::intersect(Self, Self) -> Self
+pub fn Interval::is_empty(Self) -> Bool
+pub fn Interval::neg(Self) -> Self
+pub fn Interval::open(Rational, Rational) -> Self
+pub fn Interval::point(Rational) -> Self
+pub fn Interval::scale(Self, Rational) -> Self
+pub fn Interval::tighten_integer(Self) -> Self
+pub fn Interval::unbounded() -> Self
 
 pub(all) struct LinearExpr {
   constant : Rational
