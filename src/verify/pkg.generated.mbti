@@ -1,0 +1,106 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/verify"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/ast",
+}
+
+// Values
+pub fn parse_function(String) -> FunctionDef raise VerifyParseError
+
+pub fn verify_function(FunctionDef, unroll_bound? : Int32) -> VerifyResult
+
+pub fn verify_source(String, unroll_bound? : Int32) -> VerifyResult
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror VerifyParseError {
+  VerifyParseError(String)
+}
+pub fn VerifyParseError::to_string(Self) -> String
+pub impl Show for VerifyParseError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BinOp {
+  Add
+  Sub
+  Mul
+  Div
+  Mod
+  BitAnd
+  BitOr
+  BitXor
+  Shl
+  Shr
+  Eq
+  Ne
+  Lt
+  Le
+  Gt
+  Ge
+  And
+  Or
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FunctionDef {
+  name : String
+  params : Array[(String, ProgType)]
+  ret_type : ProgType
+  requires : Array[PExpr]
+  ensures : Array[PExpr]
+  body : Array[Stmt]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PExpr {
+  IntLit(@bigint.BigInt)
+  BoolLit(Bool)
+  Ident(String)
+  Unary(UnOp, PExpr)
+  Binary(BinOp, PExpr, PExpr)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProgType {
+  TInt
+  TI32
+  TU32
+  TI8
+  TU8
+  TBool
+}
+pub fn ProgType::bv_width(Self) -> Int32?
+pub fn ProgType::is_signed_bv(Self) -> Bool
+pub fn ProgType::to_sort(Self) -> @ast.Sort
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Stmt {
+  Let(String, ProgType, PExpr)
+  Assign(String, PExpr)
+  Assert(PExpr)
+  If(PExpr, Array[Stmt], Array[Stmt])
+  While(PExpr, Array[Stmt])
+  Return(PExpr)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UnOp {
+  Neg
+  Not
+}
+
+#derive(@debug.Debug)
+pub(all) enum VerifyResult {
+  Verified(String, Int32)
+  Counterexample(String, String, Array[(String, String)], String)
+  Error(String)
+}
+pub fn VerifyResult::format_report(Self) -> String
+
+// Type aliases
+
+// Traits
