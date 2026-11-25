@@ -1,0 +1,7 @@
+import {
+  "snozzz/moonsmt/src/bench",
+  "snozzz/moonsmt/src/session",
+  "snozzz/moonsmt/src/verify",
+}
+
+pkgtype(kind: "executable")
