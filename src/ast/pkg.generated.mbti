@@ -1,0 +1,173 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/ast"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/arith",
+}
+
+// Values
+pub fn expand_distinct(Expr) -> Expr
+
+pub fn format_bv_literal(@bigint.BigInt, Int32) -> String
+
+pub fn simplify(Expr) -> Expr
+
+// Errors
+
+// Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Expr {
+  BoolConst(Bool)
+  IntConst(@bigint.BigInt)
+  RealConst(@arith.Rational)
+  BvConst(@bigint.BigInt, Int32)
+  Var(String, Sort)
+  App(String, Array[Expr], Sort)
+  Not(Expr)
+  And(Array[Expr])
+  Or(Array[Expr])
+  Xor(Expr, Expr)
+  Implies(Expr, Expr)
+  Eq(Expr, Expr)
+  Distinct(Array[Expr])
+  Ite(Expr, Expr, Expr)
+  Neg(Expr)
+  Add(Array[Expr])
+  Sub(Expr, Expr)
+  Mul(Expr, Expr)
+  RealDiv(Expr, Expr)
+  IntDiv(Expr, Expr)
+  IntMod(Expr, Expr)
+  Abs(Expr)
+  ToReal(Expr)
+  ToInt(Expr)
+  Lt(Expr, Expr)
+  Le(Expr, Expr)
+  Gt(Expr, Expr)
+  Ge(Expr, Expr)
+  BvNot(Expr)
+  BvNeg(Expr)
+  BvAnd(Expr, Expr)
+  BvOr(Expr, Expr)
+  BvXor(Expr, Expr)
+  BvAdd(Expr, Expr)
+  BvSub(Expr, Expr)
+  BvMul(Expr, Expr)
+  BvUDiv(Expr, Expr)
+  BvURem(Expr, Expr)
+  BvSDiv(Expr, Expr)
+  BvSRem(Expr, Expr)
+  BvShl(Expr, Expr)
+  BvLShr(Expr, Expr)
+  BvAShr(Expr, Expr)
+  BvConcat(Expr, Expr)
+  BvExtract(Expr, Int32, Int32)
+  BvZeroExtend(Expr, Int32)
+  BvSignExtend(Expr, Int32)
+  BvULt(Expr, Expr)
+  BvULe(Expr, Expr)
+  BvUGt(Expr, Expr)
+  BvUGe(Expr, Expr)
+  BvSLt(Expr, Expr)
+  BvSLe(Expr, Expr)
+  BvSGt(Expr, Expr)
+  BvSGe(Expr, Expr)
+  Select(Expr, Expr)
+  Store(Expr, Expr, Expr)
+  ConstArray(Sort, Expr)
+}
+pub fn Expr::bigint_val(@bigint.BigInt) -> Self
+pub fn Expr::bool_val(Bool) -> Self
+pub fn Expr::bv_int(Int32, Int32) -> Self
+pub fn Expr::bv_val(@bigint.BigInt, Int32) -> Self
+pub fn Expr::children(Self) -> Array[Self]
+pub fn Expr::free_vars(Self) -> Map[String, Sort]
+pub fn Expr::int_val(Int32) -> Self
+pub fn Expr::map_children(Self, (Self) -> Self) -> Self
+pub fn Expr::node_count(Self) -> Int32
+pub fn Expr::real_val(@arith.Rational) -> Self
+pub fn Expr::sort(Self) -> Sort
+pub fn Expr::substitute(Self, Map[String, Self]) -> Self
+pub fn Expr::to_smtlib(Self) -> String
+pub fn Expr::to_string(Self) -> String
+pub fn Expr::write_smtlib(Self, StringBuilder) -> Unit
+pub impl Show for Expr
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct FuncDecl {
+  name : String
+  params : Array[Sort]
+  ret : Sort
+}
+pub fn FuncDecl::new(String, Array[Sort], Sort) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct FuncInterp {
+  param_sorts : Array[Sort]
+  ret_sort : Sort
+  entries : Array[(Array[Value], Value)]
+  default_val : Value
+}
+pub fn FuncInterp::eval(Self, Array[Value]) -> Value
+pub fn FuncInterp::new(Array[Sort], Sort, Array[(Array[Value], Value)], Value) -> Self
+pub fn FuncInterp::to_smtlib(Self, String) -> String
+
+#derive(@debug.Debug)
+pub struct Model {
+  consts : Map[String, Value]
+  funcs : Map[String, FuncInterp]
+}
+pub fn Model::empty() -> Self
+pub fn Model::get_const(Self, String) -> Value?
+pub fn Model::get_func(Self, String) -> FuncInterp?
+pub fn Model::set_const(Self, String, Value) -> Unit
+pub fn Model::set_func(Self, String, FuncInterp) -> Unit
+pub fn Model::to_smtlib(Self) -> String
+pub fn Model::to_string(Self) -> String
+pub impl Show for Model
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SolveResult {
+  Sat
+  Unsat
+  Unknown(String)
+}
+pub fn SolveResult::to_string(Self) -> String
+pub impl Show for SolveResult
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Sort {
+  Bool
+  Int
+  Real
+  BitVec(Int32)
+  Array(Sort, Sort)
+  Uninterpreted(String)
+}
+pub fn Sort::bv_width(Self) -> Int32?
+pub fn Sort::is_bv(Self) -> Bool
+pub fn Sort::is_numeric(Self) -> Bool
+pub fn Sort::to_smtlib(Self) -> String
+pub fn Sort::to_string(Self) -> String
+pub impl Show for Sort
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Value {
+  VBool(Bool)
+  VInt(@bigint.BigInt)
+  VReal(@arith.Rational)
+  VBv(@bigint.BigInt, Int32)
+  VUninterp(String, Int32)
+  VArray(Sort, Sort, Array[(Value, Value)], Value)
+}
+pub fn Value::default_for_sort(Sort) -> Self
+pub fn Value::sort(Self) -> Sort
+pub fn Value::to_smtlib(Self) -> String
+pub fn Value::to_string(Self) -> String
+pub impl Show for Value
+
+// Type aliases
+
+// Traits
