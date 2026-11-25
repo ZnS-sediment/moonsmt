@@ -1,0 +1,139 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/dsl"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/ast",
+  "snozzz/moonsmt/src/combine",
+  "snozzz/moonsmt/src/omt",
+}
+
+// Values
+pub fn and_all(Array[BoolTerm]) -> BoolTerm
+
+pub fn array_var(String, @ast.Sort, @ast.Sort) -> ArrayTerm
+
+pub fn bigint_const(@bigint.BigInt) -> IntTerm
+
+pub fn bool_const(Bool) -> BoolTerm
+
+pub fn bool_var(String) -> BoolTerm
+
+pub fn bv_const(@bigint.BigInt, Int32) -> BvTerm
+
+pub fn bv_int(Int32, Int32) -> BvTerm
+
+pub fn bv_var(String, Int32) -> BvTerm
+
+pub fn int_const(Int32) -> IntTerm
+
+pub fn int_distinct(Array[IntTerm]) -> BoolTerm
+
+pub fn int_ite(BoolTerm, IntTerm, IntTerm) -> IntTerm
+
+pub fn int_var(String) -> IntTerm
+
+pub fn or_all(Array[BoolTerm]) -> BoolTerm
+
+pub fn real_const(Int32, Int32) -> RealTerm
+
+pub fn real_var(String) -> RealTerm
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct ArrayTerm {
+  expr : @ast.Expr
+  idx_sort : @ast.Sort
+  elem_sort : @ast.Sort
+}
+pub fn ArrayTerm::eq(Self, Self) -> BoolTerm
+pub fn ArrayTerm::select(Self, @ast.Expr) -> @ast.Expr
+pub fn ArrayTerm::store(Self, @ast.Expr, @ast.Expr) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct BoolTerm {
+  expr : @ast.Expr
+}
+pub fn BoolTerm::iff(Self, Self) -> Self
+pub fn BoolTerm::implies(Self, Self) -> Self
+pub fn BoolTerm::land(Self, Self) -> Self
+pub fn BoolTerm::lnot(Self) -> Self
+pub fn BoolTerm::lor(Self, Self) -> Self
+pub fn BoolTerm::lxor(Self, Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct BvTerm {
+  expr : @ast.Expr
+  width : Int32
+}
+pub fn BvTerm::add(Self, Self) -> Self
+pub fn BvTerm::ashr(Self, Self) -> Self
+pub fn BvTerm::bit_and(Self, Self) -> Self
+pub fn BvTerm::bit_or(Self, Self) -> Self
+pub fn BvTerm::bit_xor(Self, Self) -> Self
+pub fn BvTerm::eq(Self, Self) -> BoolTerm
+pub fn BvTerm::lshr(Self, Self) -> Self
+pub fn BvTerm::mul(Self, Self) -> Self
+pub fn BvTerm::sdiv(Self, Self) -> Self
+pub fn BvTerm::sge(Self, Self) -> BoolTerm
+pub fn BvTerm::sgt(Self, Self) -> BoolTerm
+pub fn BvTerm::shl(Self, Self) -> Self
+pub fn BvTerm::sle(Self, Self) -> BoolTerm
+pub fn BvTerm::slt(Self, Self) -> BoolTerm
+pub fn BvTerm::sub(Self, Self) -> Self
+pub fn BvTerm::udiv(Self, Self) -> Self
+pub fn BvTerm::ule(Self, Self) -> BoolTerm
+pub fn BvTerm::ult(Self, Self) -> BoolTerm
+
+#derive(Eq, @debug.Debug)
+pub struct IntTerm {
+  expr : @ast.Expr
+}
+pub fn IntTerm::abs(Self) -> Self
+pub fn IntTerm::add(Self, Self) -> Self
+pub fn IntTerm::eq(Self, Self) -> BoolTerm
+pub fn IntTerm::ge(Self, Self) -> BoolTerm
+pub fn IntTerm::gt(Self, Self) -> BoolTerm
+pub fn IntTerm::le(Self, Self) -> BoolTerm
+pub fn IntTerm::lt(Self, Self) -> BoolTerm
+pub fn IntTerm::mul(Self, Self) -> Self
+pub fn IntTerm::ne(Self, Self) -> BoolTerm
+pub fn IntTerm::neg(Self) -> Self
+pub fn IntTerm::scale(Self, Int32) -> Self
+pub fn IntTerm::sub(Self, Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct RealTerm {
+  expr : @ast.Expr
+}
+pub fn RealTerm::add(Self, Self) -> Self
+pub fn RealTerm::eq(Self, Self) -> BoolTerm
+pub fn RealTerm::ge(Self, Self) -> BoolTerm
+pub fn RealTerm::gt(Self, Self) -> BoolTerm
+pub fn RealTerm::le(Self, Self) -> BoolTerm
+pub fn RealTerm::lt(Self, Self) -> BoolTerm
+pub fn RealTerm::scale(Self, Int32, Int32) -> Self
+pub fn RealTerm::sub(Self, Self) -> Self
+
+pub struct Solver {
+  inner : @combine.SmtSolver
+}
+pub fn Solver::assert_true(Self, BoolTerm, name? : String?) -> Unit
+pub fn Solver::check(Self) -> @ast.SolveResult
+pub fn Solver::eval_in_model(Self, @ast.Expr) -> @ast.Value?
+pub fn Solver::maximize_bv(Self, BvTerm) -> @omt.OptResult
+pub fn Solver::maximize_int(Self, IntTerm) -> @omt.OptResult
+pub fn Solver::minimize_bv(Self, BvTerm) -> @omt.OptResult
+pub fn Solver::minimize_int(Self, IntTerm) -> @omt.OptResult
+pub fn Solver::model(Self) -> @ast.Model?
+pub fn Solver::new() -> Self
+pub fn Solver::pop(Self) -> Unit
+pub fn Solver::push(Self) -> Unit
+pub fn Solver::unsat_core(Self) -> Array[String]
+
+// Type aliases
+
+// Traits
