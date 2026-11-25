@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoonSMT Playground — Pure MoonBit SMT-LIB 2.6 Solver &amp; Program Verifier</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge">M⊢</div>
+          <div>
+            <h1>MoonSMT Interactive Playground</h1>
+            <p>100% Pure MoonBit CDCL(T) SMT-LIB 2.6 Solver · EUF · LRA · LIA · QF_BV · Arrays · OMT · Program Verifier</p>
+          </div>
+        </div>
+        <div class="pills">
+          <span class="pill" id="engine-version">Loading MoonSMT...</span>
+          <span class="pill">Zero C/C++ FFI</span>
+          <span class="pill">Native / WasmGC / JS</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="smt2">SMT-LIB 2.6 Console</button>
+        <button class="tab-btn" data-tab="verify">Bounded Program Verifier</button>
+        <button class="tab-btn" data-tab="visual">Visual Constraint &amp; Optimization Demos</button>
+      </div>
+
+      <!-- Tab 1: SMT-LIB 2.6 Console -->
+      <section class="panel active" id="panel-smt2">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>SMT-LIB 2.6 Input Script</h2>
+              <div class="toolbar">
+                <select id="smt2-preset">
+                  <option value="bv_midpoint">QF_BV: Binary Search Midpoint Overflow Bug</option>
+                  <option value="lra_simplex">QF_LRA: Exact Dual Simplex &amp; Strict Inequalities</option>
+                  <option value="lia_knapsack">QF_LIA + OMT: Integer Optimization (Maximize Profit)</option>
+                  <option value="euf_congruence">QF_UF: Congruence Closure &amp; UNSAT Core</option>
+                  <option value="arrays_swap">QF_ALIA: Extensional Array Swap Verification</option>
+                  <option value="combined_no">QF_UFLIA: Nelson-Oppen Theory Combination</option>
+                </select>
+                <button class="btn btn-primary" id="run-smt2">Run Solver</button>
+              </div>
+            </div>
+            <textarea class="code" id="smt2-input" spellcheck="false"></textarea>
+            <div class="status-bar">
+              <span id="smt2-status">Ready</span>
+              <span id="smt2-time"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Solver Output &amp; Validated Model</h2>
+            </div>
+            <pre class="output" id="smt2-output">Click "Run Solver" to execute SMT-LIB 2.6 directly in your browser using pure MoonBit compiled to JS/Wasm.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Bounded Program Verifier -->
+      <section class="panel" id="panel-verify">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Contract Program (requires / ensures / assert)</h2>
+              <div class="toolbar">
+                <select id="verify-preset">
+                  <option value="midpoint_bug">Buggy: 32-bit Midpoint Overflow (lo + hi) / 2</option>
+                  <option value="midpoint_safe">Safe: Overflow-Free lo + (hi - lo) / 2</option>
+                  <option value="abs_spec">Safe: Mathematical Absolute Value</option>
+                  <option value="clamp_spec">Safe: Range Clamping Function</option>
+                  <option value="max3_bug">Buggy: Subtle Max-of-Three Postcondition Violation</option>
+                </select>
+                <button class="btn btn-primary" id="run-verify">Verify Contracts</button>
+              </div>
+            </div>
+            <textarea class="code" id="verify-input" spellcheck="false"></textarea>
+            <div class="status-bar">
+              <span id="verify-status">Ready</span>
+              <span id="verify-time"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Verification Condition &amp; Counterexample</h2>
+            </div>
+            <pre class="output" id="verify-output">MoonSMT compiles imperative contracts via Weakest Precondition (WP) calculus into SMT verification conditions and checks them with zero external dependencies.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Visual Demos -->
+      <section class="panel" id="panel-visual">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>N-Queens Solver (CDCL + Cardinality)</h2>
+              <div class="toolbar">
+                <label style="font-size:13px;color:var(--muted);">N:
+                  <input type="number" id="nqueens-n" value="8" min="4" max="12" style="width:64px;" />
+                </label>
+                <button class="btn btn-primary" id="run-nqueens">Solve N-Queens</button>
+              </div>
+            </div>
+            <div id="nqueens-board" class="board-grid" style="max-width:380px;"></div>
+            <pre class="output" id="nqueens-output" style="min-height:110px;"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>9x9 Sudoku Solver (Pure MoonBit CDCL)</h2>
+              <div class="toolbar">
+                <button class="btn btn-primary" id="run-sudoku">Solve Hard Sudoku</button>
+              </div>
+            </div>
+            <div id="sudoku-board" class="board-grid" style="grid-template-columns:repeat(9,1fr);max-width:380px;"></div>
+            <pre class="output" id="sudoku-output" style="min-height:110px;"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      MoonSMT · Built in Pure MoonBit for MoonBit Hackathon 2026 · Apache-2.0 License
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
