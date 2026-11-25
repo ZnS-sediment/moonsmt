@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/wasm_bridge"
+
+// Values
+pub fn run_showcase() -> String
+
+pub fn run_smt2(String) -> String
+
+pub fn solve_nqueens(Int32) -> String
+
+pub fn solve_sudoku(String) -> String
+
+pub fn verify_program(String) -> String
+
+pub fn version() -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

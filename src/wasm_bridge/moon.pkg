@@ -1,0 +1,21 @@
+import {
+  "snozzz/moonsmt/src/session",
+  "snozzz/moonsmt/src/verify",
+  "snozzz/moonsmt/src/bench",
+}
+
+options(
+  link: {
+    "js": {
+      "exports": [
+        "version",
+        "run_smt2",
+        "verify_program",
+        "solve_nqueens",
+        "solve_sudoku",
+        "run_showcase",
+      ],
+      "format": "esm",
+    },
+  },
+)
