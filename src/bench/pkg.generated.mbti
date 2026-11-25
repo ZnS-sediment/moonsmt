@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/bench"
+
+// Values
+pub fn optimize_job_schedule(Array[Int32], Array[(Int32, Int32)], Array[(Int32, Int32)]) -> (Int32, Array[Int32])?
+
+pub fn run_showcase_suite() -> String
+
+pub fn solve_graph_coloring(Int32, Array[(Int32, Int32)], Int32) -> Array[Int32]?
+
+pub fn solve_nqueens(Int32) -> Array[Int32]?
+
+pub fn solve_nqueens_report(Int32) -> String
+
+pub fn solve_sudoku(String) -> String?
+
+pub fn solve_sudoku_report(String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
