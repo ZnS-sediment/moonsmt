@@ -124,7 +124,6 @@ fn translate_expr(e : PExpr, env : SymEnv, hint : ProgType?) -> @ast.Expr {
             translate_expr(r, env, Some(TBool)),
           ])
         _ => {
-          // Determine common operand type (prefer non-default BV type if either operand is BV)
           let tl = infer_expr_type(l, env, None)
           let tr = infer_expr_type(r, env, None)
           let op_ty = if tl != ProgType::TInt {
@@ -240,106 +239,129 @@ fn translate_expr(e : PExpr, env : SymEnv, hint : ProgType?) -> @ast.Expr {
 }
 
 ///|
-/// Symbolically executes a sequence of statements with bounded loop unrolling,
-/// collecting verification obligations `(description, path_cond => assertion)`
-/// and merging branch environments via `Ite`.
+/// Exact path-sensitive symbolic execution state supporting early `return`,
+/// conditional branches, assertions, and bounded loop unrolling.
+priv struct ExecState {
+  env : SymEnv
+  mut returned : @ast.Expr
+  mut ret_val : @ast.Expr?
+}
+
+///|
+fn ExecState::clone(self : ExecState) -> ExecState {
+  { env: self.env.clone(), returned: self.returned, ret_val: self.ret_val, }
+}
+
+///|
 fn sym_exec_stmts(
   stmts : Array[Stmt],
-  env : SymEnv,
+  state : ExecState,
   path_cond : @ast.Expr,
   obligations : Array[(String, @ast.Expr)],
-  ret_expr : Ref[@ast.Expr?],
   ret_type : ProgType,
   unroll_bound : Int32,
 ) -> Unit {
   for stmt in stmts {
+    // Active execution guard: reachable along `path_cond` AND not already returned
+    let active = @ast.simplify(
+      @ast.Expr::And([path_cond, @ast.Expr::Not(state.returned)]),
+    )
+    if active == @ast.Expr::BoolConst(false) {
+      break
+    }
     match stmt {
       Stmt::Let(name, ty, init) => {
-        let val = translate_expr(init, env, Some(ty))
-        env.types.set(name, ty)
-        env.values.set(name, val)
+        let val = translate_expr(init, state.env, Some(ty))
+        state.env.types.set(name, ty)
+        state.env.values.set(name, val)
       }
       Stmt::Assign(name, rhs) => {
-        let ty = env.types.get(name)
-        let val = translate_expr(rhs, env, ty)
-        env.values.set(name, val)
+        let ty = state.env.types.get(name)
+        let val = translate_expr(rhs, state.env, ty)
+        match state.env.values.get(name) {
+          Some(old_v) if state.returned != @ast.Expr::BoolConst(false) =>
+            state.env.values.set(name, @ast.Expr::Ite(active, val, old_v))
+          _ => state.env.values.set(name, val)
+        }
       }
       Stmt::Assert(cond) => {
-        let c_expr = translate_expr(cond, env, Some(TBool))
+        let c_expr = translate_expr(cond, state.env, Some(TBool))
         obligations.push(
           (
             "assertion `" + c_expr.to_smtlib() + "`",
-            @ast.Expr::Implies(path_cond, c_expr),
+            @ast.Expr::Implies(active, c_expr),
           ),
         )
       }
       Stmt::Return(e) => {
-        let rv = translate_expr(e, env, Some(ret_type))
-        match ret_expr.val {
-          None => ret_expr.val = Some(rv)
-          Some(prev) => ret_expr.val = Some(@ast.Expr::Ite(path_cond, rv, prev))
+        let rv = translate_expr(e, state.env, Some(ret_type))
+        match state.ret_val {
+          None => state.ret_val = Some(rv)
+          Some(prev) =>
+            state.ret_val = Some(
+              @ast.simplify(@ast.Expr::Ite(active, rv, prev)),
+            )
         }
+        state.returned = @ast.simplify(@ast.Expr::Or([state.returned, active]))
       }
       Stmt::If(cond, then_b, else_b) => {
-        let c_expr = translate_expr(cond, env, Some(TBool))
-        let env_t = env.clone()
-        let env_e = env.clone()
-        let ret_t : Ref[@ast.Expr?] = { val: None, }
-        let ret_e : Ref[@ast.Expr?] = { val: None, }
+        let c_expr = translate_expr(cond, state.env, Some(TBool))
+        let st_t = state.clone()
+        let st_e = state.clone()
         sym_exec_stmts(
           then_b,
-          env_t,
-          @ast.Expr::And([path_cond, c_expr]),
+          st_t,
+          @ast.simplify(@ast.Expr::And([path_cond, c_expr])),
           obligations,
-          ret_t,
           ret_type,
           unroll_bound,
         )
         sym_exec_stmts(
           else_b,
-          env_e,
-          @ast.Expr::And([path_cond, @ast.Expr::Not(c_expr)]),
+          st_e,
+          @ast.simplify(@ast.Expr::And([path_cond, @ast.Expr::Not(c_expr)])),
           obligations,
-          ret_e,
           ret_type,
           unroll_bound,
         )
-        // Merge modified variables with Ite
-        env.values.each(fn(k, old_v) {
-          let vt = match env_t.values.get(k) {
+        // Merge modified variables
+        state.env.values.each(fn(k, old_v) {
+          let vt = match st_t.env.values.get(k) {
             Some(v) => v
             None => old_v
           }
-          let ve = match env_e.values.get(k) {
+          let ve = match st_e.env.values.get(k) {
             Some(v) => v
             None => old_v
           }
           if vt != ve {
-            env.values.set(k, @ast.Expr::Ite(c_expr, vt, ve))
+            state.env.values.set(
+              k,
+              @ast.simplify(@ast.Expr::Ite(c_expr, vt, ve)),
+            )
           } else {
-            env.values.set(k, vt)
+            state.env.values.set(k, vt)
           }
         })
-        match (ret_t.val, ret_e.val) {
+        // Merge `returned` guard and return value across branches
+        state.returned = @ast.simplify(
+          @ast.Expr::Ite(c_expr, st_t.returned, st_e.returned),
+        )
+        match (st_t.ret_val, st_e.ret_val) {
           (Some(rt), Some(re)) =>
-            ret_expr.val = Some(@ast.Expr::Ite(c_expr, rt, re))
-          (Some(rt), None) =>
-            match ret_expr.val {
-              Some(prev) =>
-                ret_expr.val = Some(@ast.Expr::Ite(c_expr, rt, prev))
-              None => ret_expr.val = Some(rt)
+            if rt == re {
+              state.ret_val = Some(rt)
+            } else {
+              state.ret_val = Some(
+                @ast.simplify(@ast.Expr::Ite(c_expr, rt, re)),
+              )
             }
-          (None, Some(re)) =>
-            match ret_expr.val {
-              Some(prev) =>
-                ret_expr.val = Some(@ast.Expr::Ite(c_expr, prev, re))
-              None => ret_expr.val = Some(re)
-            }
+          (Some(rt), None) => state.ret_val = Some(rt)
+          (None, Some(re)) => state.ret_val = Some(re)
           (None, None) => ()
         }
       }
       Stmt::While(cond, body) =>
-        // Bounded loop unrolling into nested guarded `If` steps
         if unroll_bound > 0 {
           let mut unrolled : Array[Stmt] = []
           for _ in 0..<unroll_bound {
@@ -349,9 +371,7 @@ fn sym_exec_stmts(
             }
             unrolled = [Stmt::If(cond, step, [])]
           }
-          sym_exec_stmts(
-            unrolled, env, path_cond, obligations, ret_expr, ret_type, 0,
-          )
+          sym_exec_stmts(unrolled, state, path_cond, obligations, ret_type, 0)
         }
     }
   }
@@ -402,17 +422,20 @@ pub fn verify_function(
     @ast.Expr::And(pre_exprs)
   }
   let obligations : Array[(String, @ast.Expr)] = []
-  let ret_ref : Ref[@ast.Expr?] = { val: None, }
+  let state : ExecState = {
+    env,
+    returned: @ast.Expr::BoolConst(false),
+    ret_val: None,
+  }
   sym_exec_stmts(
     f.body,
-    env,
+    state,
     @ast.Expr::BoolConst(true),
     obligations,
-    ret_ref,
     f.ret_type,
     unroll_bound,
   )
-  let ret_val_expr = match ret_ref.val {
+  let ret_val_expr = match state.ret_val {
     Some(e) => e
     None =>
       match f.ret_type {
@@ -422,15 +445,13 @@ pub fn verify_function(
         TI8 | TU8 => @ast.Expr::bv_int(0, 8)
       }
   }
-  // Bind `result` in environment for evaluating `ensures` clauses
-  let post_env = env.clone()
+  let post_env = state.env.clone()
   post_env.types.set("result", f.ret_type)
   post_env.values.set("result", ret_val_expr)
   for i in 0..<f.ensures.length() {
     let ens_expr = translate_expr(f.ensures[i], post_env, Some(TBool))
     obligations.push(("postcondition #" + (i + 1).to_string(), ens_expr))
   }
-  // Check each obligation independently so counterexamples pinpoint the exact violated contract
   for ob in obligations {
     let (desc, prop) = ob
     let solver = @combine.SmtSolver::new()
