@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/arrays"
+
+import {
+  "snozzz/moonsmt/src/ast",
+}
+
+// Values
+pub fn populate_array_models(@ast.Model, Map[@ast.Expr, @ast.Value]) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct ArrayTheory {
+  // private fields
+}
+pub fn ArrayTheory::generate_lemmas(Self, Array[(@ast.Expr, Bool)]) -> Array[@ast.Expr]
+pub fn ArrayTheory::new() -> Self
+
+// Type aliases
+
+// Traits
