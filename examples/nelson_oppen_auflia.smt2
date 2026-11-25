@@ -1,0 +1,12 @@
+; Nelson-Oppen Theory Combination (QF_AUFLIA)
+; Combines Arrays, Uninterpreted Functions, and Linear Integer Arithmetic
+(set-logic QF_AUFLIA)
+(declare-const mem (Array Int Int))
+(declare-fun hash (Int) Int)
+(declare-const x Int)
+(declare-const y Int)
+(declare-const idx Int)
+(assert (<= x y))
+(assert (<= y x))
+(assert (not (= (select (store mem idx (hash x)) idx) (hash y))))
+(check-sat)
