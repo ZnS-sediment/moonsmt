@@ -1,0 +1,32 @@
+name: MoonSMT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: Check formatting & typecheck
+        run: |
+          moon version --all
+          moon check --deny-warn
+      - name: Test on WasmGC target
+        run: moon test --target wasm-gc
+      - name: Test on JS target
+        run: moon test --target js
+      - name: Test on Native target
+        run: moon test --target native
+      - name: Build CLI & Web bundle
+        run: |
+          moon build --target native
+          moon build --target js
+          moon build --target wasm-gc
