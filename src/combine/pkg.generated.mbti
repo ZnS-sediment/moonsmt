@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/combine"
+
+import {
+  "snozzz/moonsmt/src/ast",
+  "snozzz/moonsmt/src/sat",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SmtSolver {
+  // private fields
+}
+pub fn SmtSolver::assert_expr(Self, @ast.Expr, name? : String?) -> Unit
+pub fn SmtSolver::check_sat(Self) -> @ast.SolveResult
+pub fn SmtSolver::check_sat_assuming(Self, Array[@ast.Expr]) -> @ast.SolveResult
+pub fn SmtSolver::get_assertions(Self) -> Array[@ast.Expr]
+pub fn SmtSolver::get_model(Self) -> @ast.Model?
+pub fn SmtSolver::get_unsat_core(Self) -> Array[String]
+pub fn SmtSolver::new() -> Self
+pub fn SmtSolver::pop(Self) -> Unit
+pub fn SmtSolver::push(Self) -> Unit
+pub fn SmtSolver::reset(Self) -> Unit
+pub fn SmtSolver::sat_stats(Self) -> @sat.SatStats
+pub fn SmtSolver::set_produce_unsat_cores(Self, Bool) -> Unit
+pub fn SmtSolver::set_validate_models(Self, Bool) -> Unit
+pub fn SmtSolver::theory_conflict_count(Self) -> Int32
+pub fn SmtSolver::theory_lemma_count(Self) -> Int32
+
+// Type aliases
+
+// Traits
