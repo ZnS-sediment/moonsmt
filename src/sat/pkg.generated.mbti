@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/sat"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum LBool {
+  True
+  False
+  Undef
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub struct Lit {
+  code : Int32
+}
+pub fn Lit::from_var(Int32, Bool) -> Self
+pub fn Lit::is_neg(Self) -> Bool
+pub fn Lit::neg(Int32) -> Self
+pub fn Lit::not_lit(Self) -> Self
+pub fn Lit::pos(Int32) -> Self
+pub fn Lit::to_string(Self) -> String
+pub fn Lit::var_id(Self) -> Int32
+pub impl Show for Lit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SatResult {
+  Sat
+  Unsat
+}
+
+pub struct SatSolver {
+  // private fields
+}
+pub fn SatSolver::add_clause(Self, Array[Lit]) -> Bool
+pub fn SatSolver::add_permanent_clause(Self, Array[Lit]) -> Bool
+pub fn SatSolver::add_unit(Self, Lit) -> Bool
+pub fn SatSolver::get_stats(Self) -> SatStats
+pub fn SatSolver::lit_value(Self, Lit) -> LBool
+pub fn SatSolver::model_lit_value(Self, Lit) -> Bool
+pub fn SatSolver::model_value(Self, Int32) -> Bool
+pub fn SatSolver::new() -> Self
+pub fn SatSolver::new_var(Self) -> Int32
+pub fn SatSolver::num_clauses(Self) -> Int32
+pub fn SatSolver::num_vars(Self) -> Int32
+pub fn SatSolver::pop(Self) -> Unit
+pub fn SatSolver::push(Self) -> Unit
+pub fn SatSolver::solve(Self) -> SatResult
+pub fn SatSolver::solve_with_assumptions(Self, Array[Lit]) -> SatResult
+pub fn SatSolver::unsat_core(Self) -> Array[Lit]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SatStats {
+  mut decisions : Int32
+  mut propagations : Int32
+  mut conflicts : Int32
+  mut restarts : Int32
+  mut learned_clauses : Int32
+  mut glue_clauses : Int32
+}
+pub fn SatStats::new() -> Self
+
+// Type aliases
+
+// Traits
