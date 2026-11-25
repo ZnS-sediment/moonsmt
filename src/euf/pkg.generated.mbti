@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/euf"
+
+import {
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/ast",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EufResult {
+  Consistent
+  Conflict(Array[Int32])
+}
+
+pub struct EufSolver {
+  // private fields
+}
+pub fn EufSolver::are_equal(Self, Int32, Int32) -> Bool
+pub fn EufSolver::assert_eq(Self, @ast.Expr, @ast.Expr, Int32) -> Unit
+pub fn EufSolver::assert_neq(Self, @ast.Expr, @ast.Expr, Int32) -> Unit
+pub fn EufSolver::check(Self) -> EufResult
+pub fn EufSolver::explain(Self, Int32, Int32) -> Array[Int32]
+pub fn EufSolver::expr_of(Self, Int32) -> @ast.Expr
+pub fn EufSolver::find(Self, Int32) -> Int32
+pub fn EufSolver::intern(Self, @ast.Expr) -> Int32
+pub fn EufSolver::new() -> Self
+pub fn EufSolver::num_terms(Self) -> Int32
+pub fn EufSolver::populate_model(Self, @ast.Model, Map[@ast.Expr, @ast.Value]) -> Unit
+
+// Type aliases
+
+// Traits
