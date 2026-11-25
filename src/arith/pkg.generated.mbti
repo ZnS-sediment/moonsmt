@@ -1,0 +1,142 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/arith"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bigint_abs(@bigint.BigInt) -> @bigint.BigInt
+
+pub fn bigint_bit_at(@bigint.BigInt, Int32) -> Bool
+
+pub fn bigint_ceil_div(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
+
+pub fn bigint_euclid_mod(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
+
+pub fn bigint_ext_gcd(@bigint.BigInt, @bigint.BigInt) -> (@bigint.BigInt, @bigint.BigInt, @bigint.BigInt)
+
+pub fn bigint_floor_div(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
+
+pub fn bigint_gcd(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
+
+pub fn bigint_lcm(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
+
+pub fn bigint_mask_bits(@bigint.BigInt, Int32) -> @bigint.BigInt
+
+pub fn bigint_neg_one() -> @bigint.BigInt
+
+pub fn bigint_one() -> @bigint.BigInt
+
+pub fn bigint_parse_decimal(String) -> @bigint.BigInt?
+
+pub fn bigint_parse_radix(String, Int32) -> @bigint.BigInt?
+
+pub fn bigint_pow2(Int32) -> @bigint.BigInt
+
+pub fn bigint_pow_int(@bigint.BigInt, Int32) -> @bigint.BigInt
+
+pub fn bigint_signum(@bigint.BigInt) -> Int32
+
+pub fn bigint_to_signed(@bigint.BigInt, Int32) -> @bigint.BigInt
+
+pub fn bigint_two() -> @bigint.BigInt
+
+pub fn bigint_zero() -> @bigint.BigInt
+
+pub fn choose_safe_delta(Array[(DeltaRational, DeltaRational)]) -> Rational
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub struct DeltaRational {
+  real : Rational
+  eps : Rational
+}
+pub fn DeltaRational::div_rational(Self, Rational) -> Self
+pub fn DeltaRational::evaluate(Self, Rational) -> Rational
+pub fn DeltaRational::from_int(Int32) -> Self
+pub fn DeltaRational::from_rational(Rational) -> Self
+pub fn DeltaRational::is_zero(Self) -> Bool
+pub fn DeltaRational::new(Rational, Rational) -> Self
+pub fn DeltaRational::scale(Self, Rational) -> Self
+pub fn DeltaRational::strict_above(Rational) -> Self
+pub fn DeltaRational::strict_below(Rational) -> Self
+pub fn DeltaRational::to_string(Self) -> String
+pub fn DeltaRational::zero() -> Self
+pub impl Add for DeltaRational
+pub impl Compare for DeltaRational
+pub impl Eq for DeltaRational
+pub impl Neg for DeltaRational
+pub impl Show for DeltaRational
+pub impl Sub for DeltaRational
+
+pub struct LinearExpr {
+  constant : Rational
+  terms : Map[Int32, Rational]
+}
+pub fn LinearExpr::add(Self, Self) -> Self
+pub fn LinearExpr::add_const(Self, Rational) -> Self
+pub fn LinearExpr::add_term(Self, Int32, Rational) -> Self
+pub fn LinearExpr::clear_denominators(Self) -> Self
+pub fn LinearExpr::clone(Self) -> Self
+pub fn LinearExpr::coeff_of(Self, Int32) -> Rational
+pub fn LinearExpr::eval(Self, Map[Int32, Rational]) -> Rational
+pub fn LinearExpr::from_const(Rational) -> Self
+pub fn LinearExpr::from_term(Int32, Rational) -> Self
+pub fn LinearExpr::from_var(Int32) -> Self
+pub fn LinearExpr::is_constant(Self) -> Bool
+pub fn LinearExpr::is_integer_eq_infeasible(Self) -> Bool
+pub fn LinearExpr::neg(Self) -> Self
+pub fn LinearExpr::scale(Self, Rational) -> Self
+pub fn LinearExpr::sorted_vars(Self) -> Array[Int32]
+pub fn LinearExpr::sub(Self, Self) -> Self
+pub fn LinearExpr::to_string(Self) -> String
+pub fn LinearExpr::var_coeff_gcd(Self) -> @bigint.BigInt
+pub fn LinearExpr::zero() -> Self
+pub impl Show for LinearExpr
+
+#derive(@debug.Debug)
+pub struct Rational {
+  num : @bigint.BigInt
+  den : @bigint.BigInt
+}
+pub fn Rational::abs(Self) -> Self
+pub fn Rational::ceil(Self) -> @bigint.BigInt
+pub fn Rational::floor(Self) -> @bigint.BigInt
+pub fn Rational::frac(Self) -> Self
+pub fn Rational::from_bigint(@bigint.BigInt) -> Self
+pub fn Rational::from_int(Int32) -> Self
+pub fn Rational::from_int64(Int64) -> Self
+pub fn Rational::from_ints(Int32, Int32) -> Self
+pub fn Rational::inv(Self) -> Self
+pub fn Rational::is_int(Self) -> Bool
+pub fn Rational::is_neg(Self) -> Bool
+pub fn Rational::is_one(Self) -> Bool
+pub fn Rational::is_pos(Self) -> Bool
+pub fn Rational::is_zero(Self) -> Bool
+pub fn Rational::max(Self, Self) -> Self
+pub fn Rational::min(Self, Self) -> Self
+pub fn Rational::neg_one() -> Self
+pub fn Rational::new(@bigint.BigInt, @bigint.BigInt) -> Self
+pub fn Rational::one() -> Self
+pub fn Rational::parse_decimal(String) -> Self?
+pub fn Rational::signum(Self) -> Int32
+pub fn Rational::to_smtlib(Self) -> String
+pub fn Rational::to_string(Self) -> String
+pub fn Rational::zero() -> Self
+pub impl Add for Rational
+pub impl Compare for Rational
+pub impl Div for Rational
+pub impl Eq for Rational
+pub impl Hash for Rational
+pub impl Mul for Rational
+pub impl Neg for Rational
+pub impl Show for Rational
+pub impl Sub for Rational
+
+// Type aliases
+
+// Traits
