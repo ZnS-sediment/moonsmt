@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn format_script(Array[Command]) -> String
+
 pub fn parse_script(String) -> Array[Command] raise SmtLibError
 
 pub fn parse_sexprs(String) -> Array[SExpr] raise SmtLibError
@@ -50,6 +52,7 @@ pub(all) enum Command {
   ResetAssertions
   Exit
 }
+pub fn Command::to_smtlib(Self) -> String
 
 pub struct Elaborator {
   // private fields
@@ -75,6 +78,7 @@ pub(all) enum SExpr {
   List(Array[SExpr], Span)
 }
 pub fn SExpr::span(Self) -> Span
+pub fn SExpr::to_smtlib(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub struct Span {
