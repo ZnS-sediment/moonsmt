@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt"
+
+import {
+  "snozzz/moonsmt/src/ast",
+  "snozzz/moonsmt/src/combine",
+  "snozzz/moonsmt/src/dsl",
+  "snozzz/moonsmt/src/omt",
+  "snozzz/moonsmt/src/session",
+  "snozzz/moonsmt/src/verify",
+}
+
+// Values
+pub fn new_session() -> @session.Session
+
+pub fn new_smt_solver() -> @combine.SmtSolver
+
+pub fn new_solver() -> @dsl.Solver
+
+pub fn optimize(@combine.SmtSolver, @ast.Expr, @omt.OptDirection) -> @omt.OptResult
+
+pub fn run_smt2(String) -> String
+
+pub fn solve_nqueens(Int32) -> Array[Int32]?
+
+pub fn solve_sudoku(String) -> String?
+
+pub fn verify_program(String, unroll_bound? : Int32) -> @verify.VerifyResult
+
+pub fn version() -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
