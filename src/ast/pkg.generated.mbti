@@ -8,6 +8,8 @@ import {
 }
 
 // Values
+pub fn dag_sharing_stats(Expr) -> (Int32, Int32)
+
 pub fn expand_distinct(Expr) -> Expr
 
 pub fn format_bv_literal(@bigint.BigInt, Int32) -> String
@@ -152,6 +154,19 @@ pub fn Sort::is_numeric(Self) -> Bool
 pub fn Sort::to_smtlib(Self) -> String
 pub fn Sort::to_string(Self) -> String
 pub impl Show for Sort
+
+pub struct TermArena {
+  // private fields
+}
+pub fn TermArena::dag_size(Self) -> Int32
+pub fn TermArena::get(Self, TermId) -> Expr
+pub fn TermArena::intern(Self, Expr) -> TermId
+pub fn TermArena::new() -> Self
+
+#derive(Eq, Hash, @debug.Debug)
+pub struct TermId {
+  id : Int32
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Value {
