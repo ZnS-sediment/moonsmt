@@ -2,7 +2,7 @@
 /// Sparse exact linear expression `constant + Σ coeff_i * x_i`.
 ///
 /// Zero coefficients are automatically omitted to maintain canonical form.
-pub struct LinearExpr {
+pub(all) struct LinearExpr {
   constant : Rational
   terms : Map[Int32, Rational]
 }

@@ -73,7 +73,7 @@ pub impl Neg for DeltaRational
 pub impl Show for DeltaRational
 pub impl Sub for DeltaRational
 
-pub struct LinearExpr {
+pub(all) struct LinearExpr {
   constant : Rational
   terms : Map[Int32, Rational]
 }
