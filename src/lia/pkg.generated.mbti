@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/lia"
+
+import {
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/arith",
+  "snozzz/moonsmt/src/lra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct LiaConstraint {
+  expr : @arith.LinearExpr
+  kind : @lra.BoundKind
+  tag : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LiaResult {
+  Feasible(Array[@arith.Rational])
+  Infeasible(Array[Int32])
+  Unknown(String)
+}
+
+pub struct LiaSolver {
+  // private fields
+}
+pub fn LiaSolver::assert_constraint(Self, @arith.LinearExpr, @lra.BoundKind, Int32) -> Unit
+pub fn LiaSolver::check(Self) -> LiaResult
+pub fn LiaSolver::new() -> Self
+pub fn LiaSolver::new_var(Self, Bool) -> Int32
+
+// Type aliases
+
+// Traits
