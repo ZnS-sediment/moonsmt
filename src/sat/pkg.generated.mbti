@@ -6,10 +6,24 @@ import {
 }
 
 // Values
+pub fn parse_dimacs(String) -> DimacsCnf raise DimacsError
+
+pub fn solve_dimacs(String) -> (SatResult, Array[Bool]) raise DimacsError
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub suberror DimacsError {
+  DimacsError(String)
+}
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DimacsCnf {
+  num_vars : Int32
+  clauses : Array[Array[Lit]]
+}
+pub fn DimacsCnf::to_dimacs(Self) -> String
+
 #derive(Eq, @debug.Debug)
 pub(all) enum LBool {
   True
