@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/bv"
+
+import {
+  "moonbitlang/core/bigint",
+  "snozzz/moonsmt/src/ast",
+  "snozzz/moonsmt/src/sat",
+}
+
+// Values
+pub fn is_bv_atom(@ast.Expr) -> Bool
+
+// Errors
+
+// Types and methods
+pub struct BitBlaster {
+  // private fields
+}
+pub fn BitBlaster::blast_term(Self, @ast.Expr, @sat.SatSolver, (@ast.Expr) -> @sat.Lit) -> Array[@sat.Lit]
+pub fn BitBlaster::extract_term_values(Self, @sat.SatSolver) -> Map[@ast.Expr, @ast.Value]
+pub fn BitBlaster::get_false(Self, @sat.SatSolver) -> @sat.Lit
+pub fn BitBlaster::get_true(Self, @sat.SatSolver) -> @sat.Lit
+pub fn BitBlaster::link_atom(Self, @ast.Expr, @sat.Lit, @sat.SatSolver, (@ast.Expr) -> @sat.Lit) -> Unit
+pub fn BitBlaster::mk_and(Self, @sat.Lit, @sat.Lit, @sat.SatSolver) -> @sat.Lit
+pub fn BitBlaster::mk_ite(Self, @sat.Lit, @sat.Lit, @sat.Lit, @sat.SatSolver) -> @sat.Lit
+pub fn BitBlaster::mk_or(Self, @sat.Lit, @sat.Lit, @sat.SatSolver) -> @sat.Lit
+pub fn BitBlaster::mk_xor(Self, @sat.Lit, @sat.Lit, @sat.SatSolver) -> @sat.Lit
+pub fn BitBlaster::new() -> Self
+pub fn BitBlaster::populate_model(Self, @sat.SatSolver, @ast.Model) -> Unit
+pub fn BitBlaster::read_bits_value(Array[@sat.Lit], @sat.SatSolver) -> @bigint.BigInt
+
+// Type aliases
+
+// Traits
