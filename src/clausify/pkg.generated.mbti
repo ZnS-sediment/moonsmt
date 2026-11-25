@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/clausify"
+
+import {
+  "snozzz/moonsmt/src/ast",
+  "snozzz/moonsmt/src/sat",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Clausifier {
+  // private fields
+}
+pub fn Clausifier::all_atoms(Self) -> Array[(Int32, @ast.Expr)]
+pub fn Clausifier::assert_formula(Self, @ast.Expr, @sat.SatSolver) -> Bool
+pub fn Clausifier::bool_vars(Self) -> Map[String, Int32]
+pub fn Clausifier::encode_expr(Self, @ast.Expr, @sat.SatSolver) -> @sat.Lit
+pub fn Clausifier::get_atom(Self, Int32) -> @ast.Expr?
+pub fn Clausifier::get_atom_var(Self, @ast.Expr) -> Int32?
+pub fn Clausifier::intern_atom(Self, @ast.Expr, @sat.SatSolver) -> @sat.Lit
+pub fn Clausifier::lift_terms(Self, @ast.Expr, Array[@ast.Expr]) -> @ast.Expr
+pub fn Clausifier::new() -> Self
+
+// Type aliases
+
+// Traits
