@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/lra"
+
+import {
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/arith",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BoundKind {
+  Le
+  Lt
+  Ge
+  Gt
+  Eq
+}
+
+pub struct Simplex {
+  // private fields
+}
+pub fn Simplex::add_row(Self, @arith.LinearExpr) -> Int32
+pub fn Simplex::assert_constraint(Self, @arith.LinearExpr, BoundKind, Int32) -> Unit
+pub fn Simplex::assert_lower(Self, Int32, @arith.DeltaRational, Int32) -> Unit
+pub fn Simplex::assert_upper(Self, Int32, @arith.DeltaRational, Int32) -> Unit
+pub fn Simplex::basic_row_terms(Self, Int32) -> Map[Int32, @arith.Rational]?
+pub fn Simplex::beta_of(Self, Int32) -> @arith.DeltaRational
+pub fn Simplex::check(Self) -> SimplexResult
+pub fn Simplex::clone(Self) -> Self
+pub fn Simplex::extract_model(Self) -> Array[@arith.Rational]
+pub fn Simplex::is_var_basic(Self, Int32) -> Bool
+pub fn Simplex::lower_bound(Self, Int32) -> @arith.DeltaRational?
+pub fn Simplex::new() -> Self
+pub fn Simplex::new_var(Self) -> Int32
+pub fn Simplex::num_vars(Self) -> Int32
+pub fn Simplex::upper_bound(Self, Int32) -> @arith.DeltaRational?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SimplexResult {
+  Feasible
+  Infeasible(Array[Int32])
+}
+
+// Type aliases
+
+// Traits
