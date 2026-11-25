@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "snozzz/moonsmt/src/smtlib"
+
+import {
+  "moonbitlang/core/debug",
+  "snozzz/moonsmt/src/ast",
+}
+
+// Values
+pub fn parse_script(String) -> Array[Command] raise SmtLibError
+
+pub fn parse_sexprs(String) -> Array[SExpr] raise SmtLibError
+
+pub fn tokenize(String) -> Array[Token] raise SmtLibError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror SmtLibError {
+  LexError(Span, String)
+  ParseError(Span, String)
+  TypeError(String)
+}
+pub fn SmtLibError::to_string(Self) -> String
+pub impl Show for SmtLibError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Command {
+  SetLogic(String)
+  SetOption(String, String)
+  SetInfo(String, String)
+  DeclareSort(String, Int32)
+  DefineSort(String, Array[String], @ast.Sort)
+  DeclareConst(String, @ast.Sort)
+  DeclareFun(String, Array[@ast.Sort], @ast.Sort)
+  DefineFun(String, Array[(String, @ast.Sort)], @ast.Sort, @ast.Expr)
+  Assert(@ast.Expr, String?)
+  Push(Int32)
+  Pop(Int32)
+  CheckSat
+  CheckSatAssuming(Array[@ast.Expr])
+  GetModel
+  GetValue(Array[@ast.Expr])
+  GetUnsatCore
+  GetAssertions
+  Maximize(@ast.Expr)
+  Minimize(@ast.Expr)
+  Echo(String)
+  Reset
+  ResetAssertions
+  Exit
+}
+
+pub struct Elaborator {
+  // private fields
+}
+pub fn Elaborator::elab_command(Self, SExpr) -> Command raise SmtLibError
+pub fn Elaborator::elab_sort(Self, SExpr) -> @ast.Sort raise SmtLibError
+pub fn Elaborator::elab_term(Self, SExpr, Map[String, @ast.Expr]) -> @ast.Expr raise SmtLibError
+pub fn Elaborator::elab_term_annotated(Self, SExpr, Map[String, @ast.Expr]) -> (@ast.Expr, String?) raise SmtLibError
+pub fn Elaborator::new() -> Self
+pub fn Elaborator::pop_scope(Self) -> Unit raise SmtLibError
+pub fn Elaborator::push_scope(Self) -> Unit
+pub fn Elaborator::reset(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SExpr {
+  Sym(String, Span)
+  Kw(String, Span)
+  Num(String, Span)
+  Dec(String, Span)
+  Hex(String, Span)
+  Bin(String, Span)
+  Str(String, Span)
+  List(Array[SExpr], Span)
+}
+pub fn SExpr::span(Self) -> Span
+
+#derive(Eq, @debug.Debug)
+pub struct Span {
+  line : Int32
+  col : Int32
+}
+pub fn Span::new(Int32, Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct Token {
+  kind : TokenKind
+  span : Span
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TokenKind {
+  LParen
+  RParen
+  Symbol(String)
+  Keyword(String)
+  Numeral(String)
+  Decimal(String)
+  Hex(String)
+  Binary(String)
+  Str(String)
+}
+
+// Type aliases
+
+// Traits
