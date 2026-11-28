@@ -296,12 +296,12 @@ fn EufSolver::explain_rec(
   if visited.contains(pair) {
     return
   }
-  visited.add(pair)
+  visited.insert(pair)
   // Collect ancestors of `a` in the proof forest
   let anc_a : Set[Int32] = Set([])
   let mut cur = a
   while cur != -1 {
-    anc_a.add(cur)
+    anc_a.insert(cur)
     cur = self.proof_parent[cur]
   }
   // Walk up from `b` to find Lowest Common Ancestor (LCA)
@@ -315,7 +315,7 @@ fn EufSolver::explain_rec(
     let mut node = start
     while node != lca && node != -1 {
       match self.proof_reason[node] {
-        Some(Direct(t)) => tags.add(t)
+        Some(Direct(t)) => tags.insert(t)
         Some(Congruence(n1, n2)) => pending_cong.push((n1, n2))
         None => ()
       }

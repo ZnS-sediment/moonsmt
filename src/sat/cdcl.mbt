@@ -495,7 +495,7 @@ fn SatSolver::analyze(
     if c.learnt && c.lbd > 2 {
       let lv_set : Set[Int32] = Set([])
       for lit in c.lits {
-        lv_set.add(self.level[lit.var_id()])
+        lv_set.insert(self.level[lit.var_id()])
       }
       if lv_set.length() < c.lbd {
         c.lbd = lv_set.length()
@@ -566,7 +566,7 @@ fn SatSolver::analyze(
   // Compute LBD (number of distinct decision levels)
   let levels : Set[Int32] = Set([])
   for lit in minimized {
-    levels.add(self.level[lit.var_id()])
+    levels.insert(self.level[lit.var_id()])
   }
   (minimized, bt_level, levels.length())
 }
@@ -711,7 +711,7 @@ pub fn SatSolver::solve_with_assumptions(
   let scope_set : Set[Int32] = Set([])
   for s in self.scope_lits {
     all_assumps.push(s)
-    scope_set.add(s.code)
+    scope_set.insert(s.code)
   }
   for u in user_assumps {
     all_assumps.push(u)

@@ -241,7 +241,7 @@ pub fn LiaSolver::check(self : LiaSolver) -> LiaResult {
   }
   let all_tags_set : Set[Int32] = Set([])
   for c in self.constraints {
-    all_tags_set.add(c.tag)
+    all_tags_set.insert(c.tag)
     let (norm_c, feasible) = self.normalize_constraint(c)
     if !feasible {
       return LiaResult::Infeasible([c.tag])

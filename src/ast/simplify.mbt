@@ -142,13 +142,13 @@ fn simplify_and(args : Array[Expr]) -> Expr {
       And(sub) =>
         for s in sub {
           if !seen.contains(s) {
-            seen.add(s)
+            seen.insert(s)
             flat.push(s)
           }
         }
       _ =>
         if !seen.contains(a) {
-          seen.add(a)
+          seen.insert(a)
           flat.push(a)
         }
     }
@@ -180,13 +180,13 @@ fn simplify_or(args : Array[Expr]) -> Expr {
       Or(sub) =>
         for s in sub {
           if !seen.contains(s) {
-            seen.add(s)
+            seen.insert(s)
             flat.push(s)
           }
         }
       _ =>
         if !seen.contains(a) {
-          seen.add(a)
+          seen.insert(a)
           flat.push(a)
         }
     }
@@ -237,7 +237,7 @@ fn simplify_distinct(args : Array[Expr]) -> Expr {
     if seen.contains(a) {
       return BoolConst(false)
     }
-    seen.add(a)
+    seen.insert(a)
   }
   Distinct(args)
 }

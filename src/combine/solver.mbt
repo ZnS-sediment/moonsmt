@@ -138,7 +138,7 @@ fn SmtSolver::sync_bv_atoms(self : SmtSolver) -> Unit {
     for pair in atoms {
       let (vid, atom) = pair
       if !self.blasted_atoms.contains(vid) && @bv.is_bv_atom(atom) {
-        self.blasted_atoms.add(vid)
+        self.blasted_atoms.insert(vid)
         progress = true
         self.bv_blaster.link_atom(atom, @sat.Lit::pos(vid), self.sat, fn(cond) {
           self.clausifier.encode_expr(cond, self.sat)
@@ -216,7 +216,7 @@ pub fn SmtSolver::check_sat_assuming(
           match lit_to_name.get(cl.code) {
             Some(nm) =>
               if !seen_names.contains(nm) {
-                seen_names.add(nm)
+                seen_names.insert(nm)
                 core_names.push(nm)
               }
             None => ()

@@ -561,36 +561,36 @@ pub fn Simplex::check(self : Simplex) -> SimplexResult {
       let tags_set : Set[Int32] = Set([])
       if below_lower {
         match self.lower[violated_basic] {
-          Some(lb) => if lb.tag >= 0 { tags_set.add(lb.tag) }
+          Some(lb) => if lb.tag >= 0 { tags_set.insert(lb.tag) }
           None => ()
         }
         row.each(fn(j, a_ij) {
           if a_ij.is_pos() {
             match self.upper[j] {
-              Some(ub) => if ub.tag >= 0 { tags_set.add(ub.tag) }
+              Some(ub) => if ub.tag >= 0 { tags_set.insert(ub.tag) }
               None => ()
             }
           } else if a_ij.is_neg() {
             match self.lower[j] {
-              Some(lb) => if lb.tag >= 0 { tags_set.add(lb.tag) }
+              Some(lb) => if lb.tag >= 0 { tags_set.insert(lb.tag) }
               None => ()
             }
           }
         })
       } else {
         match self.upper[violated_basic] {
-          Some(ub) => if ub.tag >= 0 { tags_set.add(ub.tag) }
+          Some(ub) => if ub.tag >= 0 { tags_set.insert(ub.tag) }
           None => ()
         }
         row.each(fn(j, a_ij) {
           if a_ij.is_pos() {
             match self.lower[j] {
-              Some(lb) => if lb.tag >= 0 { tags_set.add(lb.tag) }
+              Some(lb) => if lb.tag >= 0 { tags_set.insert(lb.tag) }
               None => ()
             }
           } else if a_ij.is_neg() {
             match self.upper[j] {
-              Some(ub) => if ub.tag >= 0 { tags_set.add(ub.tag) }
+              Some(ub) => if ub.tag >= 0 { tags_set.insert(ub.tag) }
               None => ()
             }
           }

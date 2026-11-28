@@ -18,7 +18,7 @@ test "bench N-Queens(8), N-Queens(3) UNSAT, and 9x9 Sudoku verified" {
   for r in 0..<9 {
     let seen : Set[Char] = Set([])
     for c in 0..<9 {
-      seen.add(cs[r * 9 + c])
+      seen.insert(cs[r * 9 + c])
     }
     assert_eq(seen.length(), 9)
   }

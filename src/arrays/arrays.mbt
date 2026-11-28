@@ -26,7 +26,7 @@ fn ArrayTheory::push_unique(
     return
   }
   if !self.emitted_lemmas.contains(norm) {
-    self.emitted_lemmas.add(norm)
+    self.emitted_lemmas.insert(norm)
     out.push(norm)
   }
 }
@@ -57,7 +57,7 @@ fn collect_terms(expr : @ast.Expr, seen : Set[@ast.Expr]) -> Unit {
   if seen.contains(expr) {
     return
   }
-  seen.add(expr)
+  seen.insert(expr)
   for c in expr.children() {
     collect_terms(c, seen)
   }
